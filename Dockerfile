@@ -11,7 +11,7 @@ RUN apt-get update && apt-get install -y \
     libzip-dev \
     libcurl4-openssl-dev \
     libicu-dev \
-    libjpeg62-turbo-dev 
+    libjpeg62-turbo-dev \
     libpng-dev \
     pkg-config \
     git \
@@ -24,3 +24,6 @@ RUN docker-php-ext-configure gd --with-jpeg \
     && docker-php-ext-enable redis
 
 WORKDIR /var/www/html
+
+ARG APP_VERSAO=dev
+ENV APP_VERSAO=${APP_VERSAO}
