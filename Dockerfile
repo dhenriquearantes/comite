@@ -11,12 +11,16 @@ RUN apt-get update && apt-get install -y \
     libzip-dev \
     libcurl4-openssl-dev \
     libicu-dev \
+    libjpeg62-turbo-dev 
+    libpng-dev \
     pkg-config \
     git \
     unzip \
     && rm -rf /var/lib/apt/lists/*
 
-RUN docker-php-ext-configure intl \
-    && docker-php-ext-install intl pcntl dom pdo pgsql pdo_pgsql zip bcmath    
+RUN docker-php-ext-configure gd --with-jpeg \
+    && docker-php-ext-install intl pdo_pgsql zip gd opcache \
+    && pecl install redis \
+    && docker-php-ext-enable redis
 
 WORKDIR /var/www/html
