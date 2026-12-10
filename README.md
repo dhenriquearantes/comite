@@ -1,4 +1,4 @@
-# Comite - Ingressos
+# Comite Ingressos
 
 Projeto de uma plataforma de venda de ingressos, com o objetivo de estudo em grupo para desenvolvimento de habilidades em arquitetura, sem utilizar IA, frameworks e outros facilitadores.
 
