@@ -1,0 +1,37 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Ingressos\Testes\Infraestrutura\http;
+
+use Ingressos\Catalogo\Aplicacao\ListEvents;
+use Ingressos\Catalogo\Aplicacao\ListEventsResult;
+use Ingressos\Catalogo\Dominio\Event;
+use Ingressos\Compartilhado\Infraestrutura\http\EventsPage;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\TestCase;
+
+#[CoversClass(EventsPage::class)]
+final class EventsPageTest extends TestCase
+{
+    public function test_listar_eventos_200(): void
+    {
+
+        $listEvents = new readonly class extends ListEvents {
+            public function __construct() {
+            }
+
+            public function execute(): ListEventsResult
+            {
+                return new ListEventsResult([new Event(1, 'Show Manoel Gomes')]);
+            }
+        };
+
+        $page = new EventsPage($listEvents);
+
+        $response = $page->handle();
+
+        self::assertSame(200, $page->status);
+        self::assertStringContainsString('Show Manoel Gomes', $response->body);
+    }
+}
