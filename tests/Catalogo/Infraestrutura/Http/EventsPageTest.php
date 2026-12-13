@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Ingressos\Testes\Infraestrutura\http;
+namespace Ingressos\Testes\Catalogo\Infraestrutura\Http;
 
 use Ingressos\Catalogo\Aplicacao\ListEvents;
 use Ingressos\Catalogo\Aplicacao\ListEventsResult;
 use Ingressos\Catalogo\Dominio\Event;
-use Ingressos\Compartilhado\Infraestrutura\http\EventsPage;
+use Ingressos\Catalogo\Infraestrutura\Http\EventsPage;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 
@@ -31,7 +31,7 @@ final class EventsPageTest extends TestCase
 
         $response = $page->handle();
 
-        self::assertSame(200, $page->status);
+        self::assertSame(200, $response->status);
         self::assertStringContainsString('Show Manoel Gomes', $response->body);
     }
 }
