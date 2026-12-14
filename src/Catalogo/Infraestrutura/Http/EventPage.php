@@ -20,7 +20,18 @@ final readonly class EventPage
         try {
             $result = $this->showEvent->execute((int) $id);
 
-            return new Response(200, '<h1>Evento</h1><p>' . htmlspecialchars($result->name) . '</p>');
+            $sessions = ''; 
+
+            foreach ($result->sessions as $session) {
+                $sessions = $sessions . '<li>' . $session->date->format('d/m/Y H:i') . '</li>';
+            }
+
+            return new Response(
+                200,
+                '<h1>Evento</h1><p>' . htmlspecialchars($result->name) . '</p>'
+                    . '<p>' . htmlspecialchars($result->place->name) . '</p>'
+                    . '<ul>' . $sessions . '</ul>'
+            );
         } catch (EventNotFound) {
             return new Response(404, '<h1>Não encontrado!</h1>');
         }
