@@ -28,7 +28,7 @@ final class EventPageTest extends TestCase
         };
 
         $page = new EventPage($showEvent);
-        $response = $page->handle(1);
+        $response = $page->handle('1');
 
         self::assertSame(200, $response->status);
         self::assertStringContainsString('Show Manoel Gomes', $response->body);

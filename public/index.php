@@ -3,6 +3,8 @@
 declare(strict_types=1);
 
 use Ingressos\Catalogo\Aplicacao\ListEvents;
+use Ingressos\Catalogo\Aplicacao\ShowEvent;
+use Ingressos\Catalogo\Infraestrutura\Http\EventPage;
 use Ingressos\Catalogo\Infraestrutura\Http\EventsPage;
 use Ingressos\Catalogo\Infraestrutura\InMemoryEvents;
 use Ingressos\Compartilhado\Infraestrutura\Container;
@@ -20,6 +22,10 @@ try {
         EventsPage::class,
         fn () => new EventsPage(new ListEvents(new InMemoryEvents()))
     );
+    $container->set(
+        EventPage::class,
+        fn () => new EventPage(new ShowEvent(new InMemoryEvents()))
+    );
 
     $path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
     $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
@@ -33,7 +39,7 @@ try {
     }
 
     if ($route['handler'] !== null) {
-        $response = $container->get($route['handler'])->handle();
+        $response = $container->get($route['handler'])->handle(...$route['params']);
         http_response_code($response->status);
         echo $response->body;
         return;
