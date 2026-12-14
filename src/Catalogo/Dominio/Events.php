@@ -9,5 +9,5 @@ interface Events
     /** @return list<Event> */
     public function all(): array;
 
-    public function find(int $id): string;
+    public function find(int $id): ?Event;
 }

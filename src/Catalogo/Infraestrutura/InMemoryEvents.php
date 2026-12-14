@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Ingressos\Catalogo\Infraestrutura;
 
 use Ingressos\Catalogo\Dominio\Event;
-use Ingressos\Catalogo\Dominio\EventNotFound;
 use Ingressos\Catalogo\Dominio\Events;
 
 final class InMemoryEvents implements Events
@@ -27,12 +26,12 @@ final class InMemoryEvents implements Events
         return $events;
     }
 
-    public function find(int $id): string
+    public function find(int $id): ?Event
     {
         if (!isset(self::EVENTS[$id])) {
-            throw new EventNotFound("Evento não encontrado - ({$id})");
+            return null;
         }
 
-        return self::EVENTS[$id];
+        return new Event($id, self::EVENTS[$id]);
     }
 }
