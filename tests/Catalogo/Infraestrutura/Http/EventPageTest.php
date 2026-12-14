@@ -7,6 +7,7 @@ namespace Ingressos\Testes\Catalogo\Infraestrutura\Http;
 use Ingressos\Catalogo\Aplicacao\ShowEvent;
 use Ingressos\Catalogo\Aplicacao\ShowEventResult;
 use Ingressos\Catalogo\Dominio\EventNotFound;
+use Ingressos\Catalogo\Dominio\Place;
 use Ingressos\Catalogo\Infraestrutura\Http\EventPage;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
@@ -23,7 +24,7 @@ final class EventPageTest extends TestCase
 
             public function execute(int $id): ShowEventResult
             {
-                return new ShowEventResult('Show Manoel Gomes');
+                return new ShowEventResult('Show Manoel Gomes', new Place('Centro de eventos', 'Santo Antonio'), []);
             }
         };
 

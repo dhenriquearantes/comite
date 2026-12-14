@@ -22,6 +22,10 @@ readonly class ShowEvent
             throw new EventNotFound("Evento não encontrado - ({$id})");
         }
 
-        return new ShowEventResult($event->name);
+        return new ShowEventResult(
+            $event->name, 
+            $event->place, 
+            $event->sessions
+            );
     }
 }
