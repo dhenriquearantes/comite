@@ -30,4 +30,13 @@ final class ShowEventTest extends TestCase
 
         $showEvent->execute(999);
     }
+
+    public function test_retorna_primeiro_evento_com_sessoes(): void
+    {
+        $showEvent = new ShowEvent(new InMemoryEvents());
+
+        $result = $showEvent->execute(1);
+
+        $this->assertCount(2, $result->sessions);
+    }    
 }
