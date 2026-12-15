@@ -10,4 +10,6 @@ interface Events
     public function all(): array;
 
     public function find(int $id): ?Event;
+
+    public function findSession(int $id): ?Session;
 }

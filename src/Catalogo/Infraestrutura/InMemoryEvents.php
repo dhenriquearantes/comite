@@ -60,6 +60,19 @@ final class InMemoryEvents implements Events
         return $this->toEvent($id);
     }
 
+    public function findSession(int $id): ?Session
+    {
+        foreach ($this->all() as $event) {
+            foreach ($event->sessions as $session) {
+                if ($session->id === $id) {
+                    return $session;
+                }
+            }
+        }
+
+        return null;
+    }
+
     private function toEvent(int $id): Event
     {
         $data = self::EVENTS[$id];
