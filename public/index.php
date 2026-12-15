@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 use Ingressos\Catalogo\Aplicacao\ListEvents;
 use Ingressos\Catalogo\Aplicacao\ShowEvent;
+use Ingressos\Catalogo\Aplicacao\ShowSession;
 use Ingressos\Catalogo\Infraestrutura\Http\EventPage;
 use Ingressos\Catalogo\Infraestrutura\Http\EventsPage;
+use Ingressos\Catalogo\Infraestrutura\Http\SessionPage;
 use Ingressos\Catalogo\Infraestrutura\InMemoryEvents;
 use Ingressos\Compartilhado\Infraestrutura\Container;
 use Ingressos\Compartilhado\Infraestrutura\Router;
@@ -25,6 +27,10 @@ try {
     $container->set(
         EventPage::class,
         fn () => new EventPage(new ShowEvent(new InMemoryEvents()))
+    );
+    $container->set(
+        SessionPage::class,
+        fn () => new SessionPage(new ShowSession(new InMemoryEvents()))
     );
 
     $path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
